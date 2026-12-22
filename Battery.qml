@@ -38,7 +38,9 @@ MouseArea {
     function run(script) {
         if (!script)
             return;
-        const path = script.startsWith("/") ? script : Quickshell.shellPath(script);
+        const path = script.startsWith("~/") ? Quickshell.env("HOME") + script.slice(1)
+            : script.startsWith("/") ? script
+            : Quickshell.shellPath(script);
         Quickshell.execDetached(["sh", "-c",
             'if [ -x "$1" ]; then exec "$1"; fi; notify-send "Shell" "Missing or not executable: $1"',
             "sh", path]);

@@ -55,12 +55,12 @@ Singleton {
     readonly property real batteryHitPadding: 4 // extra width that takes input
     readonly property real batteryHoverThickness: 4
 
-    // Scripts run by clicking the battery line. Relative paths start at this
-    // folder; "" does nothing.
+    // Scripts run by clicking the battery line: a full path, ~/…, or a path
+    // starting at this folder. "" does nothing.
     readonly property var batteryScripts: ({
-        left: "scripts/vicinaetoggle.sh",
-        right: "scripts/osk.sh",
-        middle: "scripts/tts-edge.sh",
+        left: "~/dotfiles/scripts/vicinaetoggle.sh",
+        right: "~/dotfiles/scripts/osk.sh",
+        middle: "~/dotfiles/scripts/tts-edge.sh",
         back: "",
         forward: ""
     })
