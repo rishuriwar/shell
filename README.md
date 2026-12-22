@@ -7,7 +7,7 @@ reserves no space and only takes input where the marks and the open card are.
 | Where      | At rest                                                                                     | Hover and click                  |
 |------------|---------------------------------------------------------------------------------------------|----------------------------------|
 | Top left   | Workspaces 1–9: hidden if empty, dim if occupied, bright if shown, blinking red if urgent   | Click to switch                  |
-| Top centre | Time as pips: hours left, 5-minute steps right. A bar is 3, a dash is 1                     | Card with time and date          |
+| Top centre | Time as pips: hours left, 5-minute steps right. A bar is 3, a dash is 1                     | Time and date; click to close    |
 | Top right  | Battery: colour by charge, shimmers while charging, pulses under 10%                        | Each mouse button can run a script |
 
 ## Run

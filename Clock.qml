@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 
-// Time as pips at rest. Hovering morphs them into a card with time and date.
+// Time as pips at rest. Hovering morphs them into a card with time and date,
+// and clicking shuts it again.
 //
 // This item's bounds are the hover area. While open they always contain the
 // idle bounds, so opening the card can never push the pointer outside and make
@@ -54,6 +55,15 @@ Item {
 
         interval: Config.closeDelayMs
         onTriggered: root.open = false
+    }
+
+    // A click shuts the card, for when it opens in the way of something. It
+    // stays shut until the pointer leaves and comes back. Touchscreens are left
+    // out: a quick tap there would hide the card before you could read it.
+    TapHandler {
+        acceptedDevices: PointerDevice.AllDevices & ~PointerDevice.TouchScreen
+        acceptedButtons: Qt.AllButtons
+        onTapped: root.open = false
     }
 
     SystemClock {
