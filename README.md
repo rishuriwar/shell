@@ -21,7 +21,8 @@ qs -p /path/to/this/folder
 ## Configure
 
 Colours, sizes, timings and click scripts are in `Config.qml`. Scripts must be
-executable. Relative paths such as `scripts/osk.sh` start at this folder.
+executable. A script path can be a full path, start with `~/`, or be relative to
+this folder.
 
 12-hour time, seconds, reduced motion, font and card opacity are read from
 `~/.local/state/ricelin/flags.json`, if it exists:
