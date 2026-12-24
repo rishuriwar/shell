@@ -50,6 +50,18 @@ Singleton {
     readonly property real workspaceGap: 3.5
     readonly property real workspaceHoverThickness: 5
 
+    // Scrolling a workspace line adjusts brightness or volume instead of
+    // switching it. The first `workspaceBrightnessCount` lines (1-based) are
+    // brightness, the last `workspaceVolumeCount` are volume; any line in the
+    // middle does nothing on scroll. Up raises, down lowers. The command
+    // prefixes can be swapped for another OSD tool.
+    readonly property int workspaceBrightnessCount: 2
+    readonly property int workspaceVolumeCount: 6
+    readonly property int brightnessStep: 1
+    readonly property int volumeStep: 2
+    readonly property string brightnessCommand: "swayosd-client --brightness"
+    readonly property string volumeCommand: "swayosd-client --output-volume"
+
     // ── Battery, top right ──────────────────────────────────────────────
     readonly property real batteryWidth: 12
     readonly property real batteryHitPadding: 4 // extra width that takes input

@@ -1,10 +1,12 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import Quickshell.Hyprland
 
 // Workspaces 1–9 as lines: hidden when empty, dim when occupied, bright when
-// shown on this screen, blinking when urgent. Click to switch.
+// shown on this screen, blinking when urgent. Click to switch; scroll for
+// brightness or volume.
 Row {
     id: root
 
@@ -16,6 +18,23 @@ Row {
         Hyprland.dispatch(Hyprland.usingLua
             ? `hl.dsp.focus({ workspace = ${number} })`
             : `workspace ${number}`);
+    }
+
+    // Scrolling a line adjusts brightness or volume via swayosd-client, based
+    // on whether the line is in the brightness or volume range (Config). Up
+    // raises, down lowers.
+    function run(command) {
+        Quickshell.execDetached(["sh", "-c", command]);
+    }
+
+    function scrollBrightness(up) {
+        const sign = up ? "+" : "-";
+        root.run(`${Config.brightnessCommand} ${sign}${Config.brightnessStep}`);
+    }
+
+    function scrollVolume(up) {
+        const sign = up ? "+" : "-";
+        root.run(`${Config.volumeCommand} ${sign}${Config.volumeStep}`);
     }
 
     Repeater {
@@ -37,6 +56,18 @@ Row {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.switchTo(number)
+
+            // Scroll adjusts brightness (first lines) or volume (last lines).
+            onWheel: wheel => {
+                wheel.accepted = true;
+                if (wheel.angleDelta.y === 0)
+                    return;
+                const up = wheel.angleDelta.y > 0;
+                if (number <= Config.workspaceBrightnessCount)
+                    root.scrollBrightness(up);
+                else if (number > Config.workspaceCount - Config.workspaceVolumeCount)
+                    root.scrollVolume(up);
+            }
 
             Mark {
                 width: Config.workspaceWidth * root.s
