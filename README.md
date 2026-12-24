@@ -25,10 +25,10 @@ Colours, sizes, timings and click scripts are in `Config.qml`. Scripts must be
 executable. A script path can be a full path, start with `~/`, or be relative to
 this folder.
 
-Scrolling workspace lines 1–2 adjusts brightness, and lines 4–9 adjust volume;
-line 3 does nothing on scroll. Scroll up increases the value and scroll down
-decreases it. The defaults use `swayosd-client --brightness ±1` and
-`swayosd-client --output-volume ±2`. Change `workspaceBrightnessCount`,
+Scrolling workspace lines 1–2 adjusts brightness, and lines 3–9 adjust volume.
+Scroll up increases the value and scroll down decreases it. The defaults use
+`swayosd-client --brightness ±1` and `swayosd-client --output-volume ±2`.
+Change `workspaceBrightnessCount`,
 `workspaceVolumeCount`, `brightnessStep`, `volumeStep`, `brightnessCommand` or
 `volumeCommand` in `Config.qml` to customise this.
 

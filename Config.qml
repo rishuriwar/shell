@@ -56,7 +56,7 @@ Singleton {
     // middle does nothing on scroll. Up raises, down lowers. The command
     // prefixes can be swapped for another OSD tool.
     readonly property int workspaceBrightnessCount: 2
-    readonly property int workspaceVolumeCount: 6
+    readonly property int workspaceVolumeCount: 7
     readonly property int brightnessStep: 1
     readonly property int volumeStep: 2
     readonly property string brightnessCommand: "swayosd-client --brightness"
